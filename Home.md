@@ -1,12 +1,16 @@
-# p5.jsのガイド
+# p5.js入門
 
 ## 導入
 
 HTMLファイルにp5.jsを読み込む。
 
-p5.jsをダウンロードするか、CDNを利用して使う。
+p5.jsをダウンロードするか、CDNを利用する。
 
 ダウンロード先:https://p5js.org/download/
+
+作成するファイル
+- index.html
+- sketch.js
 
 ```html
 <!DOCTYPE html>
@@ -36,8 +40,41 @@ function draw() {
 }
 ```
 
-このコードは、400ピクセル×400ピクセルのキャンバス要素を作成し、背景色をグレーに設定します。
+このコードは、400ピクセル×400ピクセルのキャンバス要素を作成し、背景色をグレーに設定する。
 
+## キャンバスに図形を描画する
 
+```javascript
+function setup() {
+  createCanvas(400, 400);
+}
+
+function draw() {
+  background(220);
+  //circle in the center with a width of 100
+  circle(200,200,100);
+}
+```
+
+## マウスイベントを取り入れる
+
+```javascript
+function setup() {
+  createCanvas(400, 400);
+}
+
+function draw() {
+  background(220);
+  //when mouse button is pressed, circles turn black
+if (mouseIsPressed) {
+    fill(0);
+  } else {
+    fill(255);
+  }
+
+ //white circles drawn at mouse position
+  circle(mouseX, mouseY, 100);
+}
+```
 
 - 参考:[Setting Up Your Environment](https://p5js.org/tutorials/setting-up-your-environment/)
