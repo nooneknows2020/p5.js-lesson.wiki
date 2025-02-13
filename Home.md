@@ -56,7 +56,11 @@ function draw() {
 
 円を描画する。
 
-## マウスイベントを取り入れる
+## インタラクティブな処理
+
+- mouseIsPressed:マウスが押されているかどうか
+- mouseX:マウスのx座標を参照
+- mouseY:マウスのy座標を参照
 
 ```javascript
 function setup() {
