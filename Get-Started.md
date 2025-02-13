@@ -65,7 +65,7 @@ function draw() {
 }
 ```
 
-## インタラクティブな処理
+## マウス座標を利用した処理
 
 ```javascript
 function setup() {
