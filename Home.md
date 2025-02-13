@@ -54,6 +54,8 @@ function draw() {
 }
 ```
 
+円を描画する。
+
 ## マウスイベントを取り入れる
 
 ```javascript
@@ -74,5 +76,7 @@ if (mouseIsPressed) {
   circle(mouseX, mouseY, 100);
 }
 ```
+
+マウスの動きに合わせて、円が描画される。マウスが押されている時は、塗りの色を黒にする。マウスが押されていない時は、塗りの色を白にする。
 
 - 参考:[Setting Up Your Environment](https://p5js.org/tutorials/setting-up-your-environment/)
