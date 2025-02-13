@@ -2,9 +2,7 @@
 
 ## 導入
 
-HTMLファイルにp5.jsを読み込む。
-
-p5.jsをダウンロードするか、CDNを利用する。
+p5.jsをダウンロードするかCDNを利用して、HTMLファイルに読み込む。
 
 ダウンロード先:https://p5js.org/download/
 
