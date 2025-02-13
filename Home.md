@@ -1,1 +1,3 @@
-Welcome to the p5.js-lesson wiki!
+p5.jsの勉強メモです。
+
+後々、忘れたときのために勉強内容を残します。
