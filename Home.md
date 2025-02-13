@@ -30,11 +30,11 @@ p5.jsをダウンロードするかCDNを利用して、HTMLファイルに読�
 
 ```javascript
 function setup() {
-    createCanvas(400, 400);
+  createCanvas(400, 400);
 }
 
 function draw() {
-    background(220);
+  background(220);
 }
 ```
 
@@ -66,13 +66,13 @@ function setup() {
 function draw() {
   background(220);
   //when mouse button is pressed, circles turn black
-if (mouseIsPressed) {
+  if (mouseIsPressed) {
     fill(0);
   } else {
     fill(255);
   }
 
- //white circles drawn at mouse position
+  //white circles drawn at mouse position
   circle(mouseX, mouseY, 100);
 }
 ```
