@@ -80,7 +80,6 @@ arrowButtons.id("arrow-buttons");
 
 // Create the left and right buttons container
 let leftRightButtons = createDiv();
-
 leftRightButtons.id("leftRightButton");
 
 // Create the action buttons container
@@ -125,7 +124,6 @@ function setup() {
   
   // Create the left and right buttons container
   let leftRightButtons = createDiv();
-
   leftRightButtons.id("leftRightButton");
 
   // Create the action buttons container
@@ -198,7 +196,6 @@ function setup() {
 
   // Create the left and right buttons container
   let leftRightButtons = createDiv();
-
   leftRightButtons.id("leftRightButton");
 
   // Create the action buttons container
@@ -295,7 +292,6 @@ function setup() {
 
   // Create the left and right buttons container
   let leftRightButtons = createDiv();
-
   leftRightButtons.id("leftRightButton");
 
   // Create the action buttons container
@@ -404,7 +400,6 @@ function setup() {
 
   // Create the left and right buttons container
   let leftRightButtons = createDiv();
-
   leftRightButtons.id("leftRightButton");
 
   // Create the action buttons container
