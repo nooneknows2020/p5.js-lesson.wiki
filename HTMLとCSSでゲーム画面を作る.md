@@ -14,7 +14,6 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
-  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.8.0/addons/p5.sound.min.js"></script> -->
   <link rel="stylesheet" type="text/css" href="style.css">
   <title>p5.jsの練習</title>
 </head>
@@ -49,6 +48,8 @@ function draw() {
 ```
 
 ## div要素の追加
+
+`setup()`内に追加する。
 
 ```javascript
 // Create the Game Boy emulator container
@@ -137,6 +138,8 @@ function draw() {
 ```
 
 ## p5.Elementsをそれぞれのコンテナに追加する
+
+`setup()`内に追加する。
 
 ```javascript
 // Select the page's body element and
@@ -229,7 +232,7 @@ function draw() {
 
 ## スタイルの設定
 
-見た目を調整する。
+見た目を調整する。`setup()`内に追加する。
 
 ```javascript
 // Set styles for the Game Boy emulator container
@@ -346,6 +349,8 @@ function draw() {
 ```
 
 ## テキストスタイルの設定
+
+`setup()`内に追加する。
 
 ```javascript
 // Add styles
