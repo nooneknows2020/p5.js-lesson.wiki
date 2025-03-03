@@ -5,7 +5,7 @@ p5.jsの公式サイトのチュートリアルの内容を自分用にまとめ
 - [p5.jsの公式サイト](https://p5js.org/)
 - [p5.jsのオンラインエディタ](https://editor.p5js.org/)
 
-## 目次
+## p5.jsのチュートリアルより
 
 - Introduction to p5.js
   - [p5.js入門](./p5.js%E5%85%A5%E9%96%80)
@@ -32,3 +32,73 @@ p5.jsの公式サイトのチュートリアルの内容を自分用にまとめ
   - [スケッチの最適化](./%E3%82%B9%E3%82%B1%E3%83%83%E3%83%81%E3%81%AE%E6%9C%80%E9%81%A9%E5%8C%96)
 - 高度なトピックス
   - [スケッチを最適化する方法](./%E3%82%B9%E3%82%B1%E3%83%83%E3%83%81%E3%82%92%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+
+## p5.jsのリファレンスより
+
+- Shape
+  - 2D Primitives
+  - 3D Models
+  - 3D Primitives
+  - Attributes
+  - Curves
+  - Vertex
+  - p5.Geometry
+- Color
+  - Creating & Reading
+  - Setting
+  - p5.Color
+- Typography
+  - Attributes
+  - Loading & Displaying
+  - p5.Font
+- Image
+  - Loading & Displaying
+  - Pixels
+  - p5.Image
+- Transform
+- Environment
+- 3D
+  - Camera
+  - Interaction
+  - Lights
+  - Material
+  - p5.Camera
+  - p5.Shader
+- Rendering
+  - p5.Framebeffer
+  - p5.Graphics
+  - p5.Render
+- Math
+  - Calculation
+  - Noise
+  - Random
+  - Trigonometry
+  - Vector
+  - p5.Vector
+- IO
+  - Input
+  - Output
+  - Time & Date
+  - p5.Table
+  - p5.TableRow
+  - p5.XML
+- Events
+  - Acceleration
+  - Keyboard
+  - Mouse
+  - Touch
+- DOM
+  - p5.Element
+  - p5.File
+  - p5.MediaElement
+- Data
+  - Array Functions
+  - Conversion
+  - Dictionary
+  - LocalStorage
+  - String Functions
+  - p5.NumberDict
+  - p5.TypedDict
+- Structure
+- Constants
+- Foundation
