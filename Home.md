@@ -246,3 +246,32 @@ p5.js の `map()` 関数は、ある範囲内の値を別の範囲に簡単に�
 
 ---
 Perplexity の Eliot より
+
+## noDebugMode()：3Dデバッグモード解除
+
+```javascript
+let debugOn = true;
+
+function setup(){
+  createCanvas(400, 400, WEBGL);
+  debugMode();
+}
+
+function draw(){
+  background(200);
+  if(debugOn){
+    debugMode();
+  }else{
+    noDebugMode();
+  }
+    
+  rotateX(frameCount * 0.01);
+  rotateY(frameCount * 0.01);
+  camera(0, -400, 400, 0, 0, 0);
+  box();
+}
+
+function mousePressed(){
+  debugOn = !debugOn;
+}
+```
