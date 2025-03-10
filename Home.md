@@ -277,3 +277,39 @@ function mousePressed(){
   debugOn = !debugOn;
 }
 ```
+
+## Mathの関数を利用したコード例
+
+```javascript
+let balls = [];
+
+function setup() {
+  createCanvas(400, 400);
+  frameRate(0.5);
+}
+
+function draw() {
+  background(220);
+  for (let i = 0; i < 20; i++) {
+    balls.push(createVector(random(width), random(height)));
+  }
+  
+  for (let i = 0; i < balls.length; i++) {
+    for (let j = i + 1; j < balls.length; j++) {
+      let d = dist(balls[i].x, balls[i].y, balls[j].x, balls[j].y);
+      if (d < 100) {
+        let alpha = map(d, 0, 100, 255, 0);
+        alpha = constrain(alpha, 0, 255);
+        stroke(0, alpha);
+        line(balls[i].x, balls[i].y, balls[j].x, balls[j].y);
+      }
+    }
+    ellipse(balls[i].x, balls[i].y, 10, 10);
+  }
+  for (let i = 0; i < 20; i++) {
+    balls.pop();
+  }
+}
+```
+
+この例では、複数の円（ボール）を描画し、近い円同士を線で結んでいます。`dist()`で距離を計算し、`map()`でその距離を透明度に変換し、`constrain()`で透明度を0-255の範囲に制限しています。
