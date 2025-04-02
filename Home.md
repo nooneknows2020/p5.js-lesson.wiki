@@ -109,4 +109,4 @@ p5.jsの公式サイトのチュートリアルの内容を自分用にまとめ
 
 ## THE NATURE OF CODEより
 
-- [Randomnessのメモ](./p5.js-lesson/wiki/Randomness)
+- [Randomnessのメモ](./Randomness)
