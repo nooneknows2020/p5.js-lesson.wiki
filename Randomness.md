@@ -2,7 +2,145 @@
 
 ### 4方向のランダムウォーク
 
+上下左右を0~3の数値に対応させる。
+
+```javascript
+// ランダムウォーク
+class Walker{
+  constructor(){
+    this.x = width/2;
+    this.y = height/2;
+  }
+  
+  step(){
+    let choice = floor(random(4));
+    
+    if(choice === 0){
+       this.x++;
+    }else if(choice === 1){
+       this.x--;
+    }else if(choice === 2){
+       this.y++;
+    }else{
+       this.y--;
+    }
+  } 
+  
+  show(){
+    stroke(0);
+    point(this.x, this.y);
+  }  
+}
+
+let walker;
+
+function setup() {
+  createCanvas(640, 240);
+  background(200);
+  walker = new Walker();
+}
+
+function draw() {
+  walker.step();
+  walker.show();
+}
+```
+
 ### 8方向+1のランダムウォーク
+
+隣接する8方向とその場に留まる場合の9パターンがある。
+
+xstepの取る値を-1,0,1、ystepの取る値を-1,0,1とする。以下の9パターンが考えられる。
+
+- xstep:-1, ystep:-1
+- xstep:-1, ystep:0
+- xstep:-1, ystep:1
+- xstep:0, ystep:-1
+- xstep:0, ystep:0
+- xstep:0, ystep:1
+- xstep:1, ystep:-1
+- xstep:1, ystep:0
+- xstep:1, ystep:1
+
+```javascript
+// ランダムウォーク
+class Walker{
+  constructor(){
+    this.x = width/2;
+    this.y = height/2;
+  }
+  
+  step(){
+    let xstep = floor(random(3))-1;
+    let ystep = floor(random(3))-1;
+    //console.log(`xstep:${xstep}, ystep:${ystep}`);
+    
+    this.x += xstep;
+    this.y += ystep;
+  } 
+  
+  show(){
+    stroke(0);
+    point(this.x, this.y);
+  }  
+}
+
+let walker;
+
+function setup() {
+  createCanvas(640, 240);
+  background(200);
+  walker = new Walker();
+}
+
+function draw() {
+  walker.step();
+  walker.show();
+}
+```
+
+### 8方向+1のランダムウォーク：改造版
+
+上記のコードの乱数生成のところを改造する。
+
+```javascript
+// ランダムウォーク
+class Walker{
+  constructor(){
+    this.x = width/2;
+    this.y = height/2;
+  }
+  
+  step(){
+    let xstep = floor(random(-1, 2));
+    let ystep = floor(random(-1, 2));
+    //console.log(`xstep:${xstep}, ystep:${ystep}`);
+    
+    this.x += xstep;
+    this.y += ystep;
+  } 
+  
+  show(){
+    stroke(0);
+    point(this.x, this.y);
+  }  
+}
+
+let walker;
+
+function setup() {
+  createCanvas(640, 240);
+  // frameRate(1);
+  background(200);
+  walker = new Walker();
+}
+
+function draw() {
+  walker.step();
+  walker.show();
+}
+```
+
 
 ## 乱数分布
 
