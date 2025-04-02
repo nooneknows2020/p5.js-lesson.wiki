@@ -141,8 +141,41 @@ function draw() {
 }
 ```
 
-
 ## 乱数分布
+
+乱数の分布の様子を棒グラフで見る。
+
+```javascript
+// 乱数の分布
+let randomCounts = [];
+let total = 20;
+
+function setup(){
+  createCanvas(640, 240);
+  // frameRate(1);
+  for(let i = 0; i < total; i++){
+    randomCounts[i] = 0;  // 配列の初期化
+  }
+}
+
+function draw(){
+  background(200);
+  const index = floor(random(total));
+  randomCounts[index]++;
+  
+  // 棒グラフを描画する
+  stroke(0);
+  strokeWeight(2);
+  fill(127);
+
+  let w = width / 20;
+  for(let x = 0; x < total; x++){
+    let h = random(50);
+    // rect(x, y, w, h)
+    rect(x * w, height-randomCounts[x], w-1, randomCounts[x]); 
+  }
+}
+```
 
 ## ランダムウォークの確率操作
 
