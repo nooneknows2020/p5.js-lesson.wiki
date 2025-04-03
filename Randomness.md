@@ -271,7 +271,22 @@ function draw() {
 
 ## 正規分布（ガウス分布）
 
-## 乱数のカスタム分布
+```javascript
+function setup() {
+  createCanvas(640, 240);
+  background(200);
+}
+
+function draw() {
+  let x = randomGaussian(320, 60);
+  // 上記の書き換え
+  // 標準正規分布 * 標準偏差 + 平均
+  // let x = 60 * randomGaussian() + 320;
+  noStroke();
+  fill(0, 10);
+  circle(x, 120, 16);
+}
+```
 
 ## パーリンノイズ
 
