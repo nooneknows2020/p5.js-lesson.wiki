@@ -170,7 +170,6 @@ function draw(){
 
   let w = width / 20;
   for(let x = 0; x < total; x++){
-    let h = random(50);
     // rect(x, y, w, h)
     rect(x * w, height-randomCounts[x], w-1, randomCounts[x]); 
   }
