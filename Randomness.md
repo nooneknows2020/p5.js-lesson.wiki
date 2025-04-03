@@ -178,6 +178,97 @@ function draw(){
 
 ## ランダムウォークの確率操作
 
+### 例1：10%の確率でSingを表示する
+
+```javascript
+let probability = 0.1;
+
+function setup(){
+  frameRate(1);
+}
+
+function draw(){
+  let r = random(1);
+  if (r < probability) {
+    console.log("Sing!");
+  }else{
+    console.log(r);
+  }
+}
+```
+
+### 例2：複数の結果に等しくない重みを適用する
+
+- 60%の確率でSingを表示する
+- 10%の確率でDanceを表示する
+- 30%の確率でSleepを表示する
+
+```javascript
+function setup(){
+  frameRate(1);
+}
+
+function draw(){
+  let r = random(1);
+  if (r < 0.6) {
+    console.log("Sing!");
+  }else if(r < 0.7){
+    console.log("Dance!");
+  }else{
+    console.log("Sleep!");    
+  }
+}
+```
+
+### ランダムウォーカーに偏った確率を適用する
+
+- 20%の確率で上に移動する
+- 20%の確率で下に移動する
+- 20%の確率で左に移動する
+- 40%の確率で右に移動する
+
+```javascript
+// ランダムウォーク
+class Walker{
+  constructor(){
+    this.x = width/2;
+    this.y = height/2;
+  }
+  
+  step(){
+    let r = random(1);
+    
+    if(r < 0.4){
+       this.x++;
+    }else if(r < 0.6){
+       this.x--;
+    }else if(r < 0.8){
+       this.y++;
+    }else{
+       this.y--;
+    }
+  } 
+  
+  show(){
+    stroke(0);
+    point(this.x, this.y);
+  }  
+}
+
+let walker;
+
+function setup() {
+  createCanvas(640, 240);
+  background(200);
+  walker = new Walker();
+}
+
+function draw() {
+  walker.step();
+  walker.show();
+}
+```
+
 ## 正規分布（ガウス分布）
 
 ## 乱数のカスタム分布
