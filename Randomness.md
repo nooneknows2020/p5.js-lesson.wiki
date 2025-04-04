@@ -322,6 +322,53 @@ function draw() {
 }
 ```
 
+波形が右から左に移動するように見える理由は、時間経過（t）によってノイズの入力値（オフセット）が変化しているため。
+
+```javascript
+let t = 0.0;
+
+function setup() {
+  createCanvas(360, 240);
+  frameRate(1);
+}
+
+function draw() {
+  background(255);
+  let xoff = t;
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  beginShape();
+  console.log(`xoff:${xoff}`);
+  for (let i = 0; i < 4; i++) {
+    let y = noise(xoff) * height;
+    xoff += 0.01;
+    vertex(i, y);
+    console.log(`y:${y}`);
+  }
+  endShape();
+  t += 0.01;
+}
+```
+
+```
+xoff:0 
+y:138.49039084417777 
+y:138.43262461600304 
+y:138.2615354612132 
+y:137.98362662199165 
+xoff:0.01 
+y:138.43262461600304 
+y:138.2615354612132 
+y:137.98362662199165 
+y:137.6093266999576 
+xoff:0.02 
+y:138.2615354612132 
+y:137.98362662199165 
+y:137.6093266999576 
+y:137.15240088110642 
+```
+
 ### ランダムノイズ値の推移グラフ
 
 ```javascript
@@ -343,11 +390,14 @@ function draw() {
   
   beginShape();
   for(let i = 0; i < width; i++){
-    let y = random(height);
     vertex(i, values[(i + frameCount) % values.length]);
   }
   endShape();
 }
 ```
+
+1秒経つ毎にvalues配列の最初にアクセスするインデックスが1つずつずれる。
+
+この波形の周期はキャンバスの幅（width）。
 
 ## 2次元ノイズ
