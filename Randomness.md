@@ -440,6 +440,66 @@ i:2, 配列の添え字:1, 値:164.60845672897273
 i:3, 配列の添え字:2, 値:152.00758940990272 
 ```
 
+### 補足：noise()の範囲
 
+noise()は、常に0～1の値を返す。
+
+```javascript
+let t = 3;
+
+function setup() {
+  frameRate(1);
+}
+
+function draw() {
+  let x = noise(t);
+  console.log(x);
+}
+```
+
+tを増加させてみる。
+
+```javascript
+let t = 0;
+
+function setup() {
+  frameRate(1);
+}
+
+function draw() {
+  let x = noise(t);
+  console.log(x);
+  t += 0.01;
+}
+```
+
+```
+0.6114390519999552
+0.6111482400284974
+0.6102869275285888
+0.6088878537103175
+0.6070035191833354
+```
+
+noise()の範囲を目的に合ったサイズにマッピングする。p5.jsのmap()を使用する。
+
+```javascript
+let t = 0;
+
+function setup() {
+  createCanvas(200, 200);
+  // frameRate(1);
+}
+
+function draw() {
+  background(200, 10);
+  
+  let n = noise(t);
+  let x = map(n, 0, 1, 0, width);
+  ellipse(x, height/2, 20, 20);
+  console.log(x);
+  t += 0.01;
+}
+```
 
 ## 2次元ノイズ
