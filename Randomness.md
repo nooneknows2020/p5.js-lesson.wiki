@@ -288,6 +288,66 @@ function draw() {
 }
 ```
 
+## 乱数のカスタム分布
+
+モンテカルロ法
+
 ## パーリンノイズ
+
+### パーリンノイズ値の推移グラフ
+
+```javascript
+let t = 0.0;
+
+function setup() {
+  createCanvas(360, 240);
+  // frameRate(1);
+}
+
+function draw() {
+  background(200);
+  let xoff = t;
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  
+  beginShape();
+  for(let i = 0; i < width; i++){
+    let y = noise(xoff) * height;
+    xoff += 0.01;
+    vertex(i, y);
+  }
+  endShape();
+  t += 0.01
+}
+```
+
+### ランダムノイズ値の推移グラフ
+
+```javascript
+let values = [];
+
+function setup() {
+  createCanvas(360, 240);
+  // frameRate(1);
+  for(let i = 0; i < width; i++){
+    values[i] = random(height);
+  }
+}
+
+function draw() {
+  background(200);
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  
+  beginShape();
+  for(let i = 0; i < width; i++){
+    let y = random(height);
+    vertex(i, values[(i + frameCount) % values.length]);
+  }
+  endShape();
+}
+```
 
 ## 2次元ノイズ
