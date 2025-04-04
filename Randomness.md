@@ -396,8 +396,50 @@ function draw() {
 }
 ```
 
-1秒経つ毎にvalues配列の最初にアクセスするインデックスが1つずつずれる。
+1秒経つ毎にvalues配列に最初にアクセスするインデックスが1つずつずれる。
 
 この波形の周期はキャンバスの幅（width）。
+
+```javascript
+let values = [];
+
+function setup() {
+  createCanvas(4,240);
+  frameRate(1);
+  for (let i = 0; i < width; i++) {
+    values[i] = random(height);
+  }
+}
+
+function draw() {
+  background(255);
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  beginShape();
+  for (let i = 0; i < width; i++) {
+    vertex(i,values[(i+frameCount) %values.length]);
+    console.log(`i:${[i]}, 配列の添え字:${(i+frameCount) %values.length}, 値:${values[(i+frameCount) %values.length]}`);
+  }
+  endShape();
+}
+```
+
+```
+i:0, 配列の添え字:1, 値:164.60845672897273 
+i:1, 配列の添え字:2, 値:152.00758940990272 
+i:2, 配列の添え字:3, 値:27.810489547216566 
+i:3, 配列の添え字:0, 値:82.75502901570678 
+i:0, 配列の添え字:2, 値:152.00758940990272 
+i:1, 配列の添え字:3, 値:27.810489547216566 
+i:2, 配列の添え字:0, 値:82.75502901570678 
+i:3, 配列の添え字:1, 値:164.60845672897273 
+i:0, 配列の添え字:3, 値:27.810489547216566 
+i:1, 配列の添え字:0, 値:82.75502901570678 
+i:2, 配列の添え字:1, 値:164.60845672897273 
+i:3, 配列の添え字:2, 値:152.00758940990272 
+```
+
+
 
 ## 2次元ノイズ
