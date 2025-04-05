@@ -614,5 +614,26 @@ function setup(){
 
 ### random()の場合
 
+rgba値にそれぞれ値を設定する場合。
+
 ```javascript
+function setup(){
+  createCanvas(640, 240);
+  
+  loadPixels();
+  for (let x = 0; x < width; x++) {
+    for (let y = 0; y < height; y++) {
+      let index = (x + y * width) * 4;
+      // A random brightness!
+      let bright = random(255);
+      // Set the red, green, and blue values.
+      pixels[index] = bright;
+      pixels[index + 1] = bright;
+      pixels[index + 2] = bright;
+      // Set the alpha value to 255 (no transparency).
+      pixels[index + 3] = 255;
+    }
+  }
+  updatePixels();
+}
 ```
