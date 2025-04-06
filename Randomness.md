@@ -357,6 +357,8 @@ function draw() {
   background(255);
   
   let radius = width / 2; // 円の半径
+  
+  push();
   translate(width / 2, height / 2); // キャンバスの中心に移動
 
   // 描画: 円と正方形
@@ -370,9 +372,7 @@ function draw() {
   for (let i = 0; i < 10000; i++) { // サンプル数を指定
     let x = random(-radius, radius); // x座標（正方形内）
     let y = random(-radius, radius); // y座標（正方形内）
-
-    totalPoints++;
-
+    
     // 点が円内にあるか判定
     if (x * x + y * y <= radius * radius) {
       insideCircle++;
@@ -381,21 +381,49 @@ function draw() {
       stroke(255, 0, 0); // 円外の点は赤色
     }
     point(x, y); // 点を描画
+    totalPoints++;
   }
 
-  // 円の面積を推定
-  let estimatedArea = (insideCircle / totalPoints) * (radius * radius * 4);
+  // 円周率を推定
+  let estimatedPi = (insideCircle / totalPoints) * 4;
 
   // 結果表示
   noStroke();
   fill(0);
   textSize(16);
   textAlign(CENTER);
-  text(`推定された円の面積: ${nf(estimatedArea, 1, 3)}`, 0, height / 2 - radius - 20);
-  console.log(`totalPoints:${totalPoints}, insideCircle:${insideCircle}`);
-  console.log(4 * insideCircle / totalPoints);
+  text(`推定された円周率: ${nf(estimatedPi, 1, 5)}`, 0, height / 2 - radius - 20);
+  pop();
+}
+
+// マウスクリックでカウントリセット
+function mouseClicked(){
+  totalPoints = 0;
+  insideCircle = 0;
+  clear();  // キャンバスをクリア
+  background(255);
+  draw();
 }
 ```
+
+- 円と正方形の関係
+  - 円の面積：半径1の円の面積はπ×1^2=π
+  - 正方形の面積：この円を内接させる正方形の一片の長さは2である。したがって正方形の面積は2×2=4
+  - 面積比：円の面積と正方形の面積の日は、π/4となるこの比を利用して、円周率をもとめることができる
+
+モンテカルロ法による円周率推定は次の式で表される。
+
+$$
+\frac{\text{円内に入った点の数}}{\text{総試行回数}} \approx \frac{\pi}{4}
+$$
+
+これを変形すると
+
+$$
+\pi \approx 4 \cdot \frac{\text{円内に入った点の数}}{\text{総試行回数}}
+$$
+
+
 
 ## パーリンノイズ
 
