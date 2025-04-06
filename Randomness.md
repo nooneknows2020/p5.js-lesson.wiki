@@ -290,7 +290,62 @@ function draw() {
 
 ## 乱数のカスタム分布
 
-モンテカルロ法
+### モンテカルロ法
+
+円周率πを求める。
+
+```javascript
+let totalPoints = 0; // 全ての点の数
+let insideCircle = 0; // 円内に入った点の数
+
+function setup() {
+  createCanvas(400, 400);
+  noLoop(); // 描画は一度だけ
+}
+
+function draw() {
+  background(255);
+  
+  let radius = width / 2; // 円の半径
+  translate(width / 2, height / 2); // キャンバスの中心に移動
+
+  // 描画: 円と正方形
+  stroke(0);
+  noFill();
+  ellipse(0, 0, radius * 2, radius * 2); // 円
+  rectMode(CENTER);
+  rect(0, 0, radius * 2, radius * 2); // 正方形
+
+  // モンテカルロ法で点を生成
+  for (let i = 0; i < 10000; i++) { // サンプル数を指定
+    let x = random(-radius, radius); // x座標（正方形内）
+    let y = random(-radius, radius); // y座標（正方形内）
+
+    totalPoints++;
+
+    // 点が円内にあるか判定
+    if (x * x + y * y <= radius * radius) {
+      insideCircle++;
+      stroke(0, 255, 0); // 円内の点は緑色
+    } else {
+      stroke(255, 0, 0); // 円外の点は赤色
+    }
+    point(x, y); // 点を描画
+  }
+
+  // 円の面積を推定
+  let estimatedArea = (insideCircle / totalPoints) * (radius * radius * 4);
+
+  // 結果表示
+  noStroke();
+  fill(0);
+  textSize(16);
+  textAlign(CENTER);
+  text(`推定された円の面積: ${nf(estimatedArea, 1, 3)}`, 0, height / 2 - radius - 20);
+  console.log(`totalPoints:${totalPoints}, insideCircle:${insideCircle}`);
+  console.log(4 * insideCircle / totalPoints);
+}
+```
 
 ## パーリンノイズ
 
