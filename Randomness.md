@@ -292,7 +292,57 @@ function draw() {
 
 ### モンテカルロ法
 
-円周率πを求める。
+#### An Accept-Reject Distribution
+
+```javascript
+// 乱数の発生頻度を記録する配列
+let randomCounts = [];
+
+function setup(){
+  createCanvas(640, 240);
+  for(let i = 0; i < 20; i++){
+    randomCounts[i] = 0;
+  }
+}
+
+function draw(){
+  background(200);
+  
+  // 乱数を選択してカウントを増やす
+  let index = int(acceptreject() *randomCounts.length);
+  randomCounts[index]++;
+  
+  // 棒グラフの描画
+  stroke(0);
+  strokeWeight(2);
+  fill(127);
+  
+  let w = width / randomCounts.length;
+  
+  for(let x = 0; x < randomCounts.length; x++){
+    rect(x * w, height - randomCounts[x], w - 1, randomCounts[x]);
+  }
+}
+
+// モンテカルロ法に基づいて乱数を抽出するアルゴリズム
+// ここでの確率はy=xという式で決定される
+function acceptreject(){
+  while(true){
+    let r1 = random(1);
+    let probability = r1;
+    let r2 = random(1);
+    if(r2 < probability){
+       return r1;
+    }
+  }
+}
+```
+
+- r1は候補値であり、確率値である
+- 確率分布がy=xに設定されている
+- 大きな値ほど選ばれる確率が高く、小さな値ほど選ばれる確率が低くなる
+
+#### 円周率πを求める
 
 ```javascript
 let totalPoints = 0; // 全ての点の数
