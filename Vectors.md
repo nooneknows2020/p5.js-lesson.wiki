@@ -86,6 +86,7 @@ function draw() {
   line(0, 0, center.x, center.y);
   
   // ベクトル減算
+  // マウスの値を更新する
   mouse.sub(center);
   
   stroke(0);
