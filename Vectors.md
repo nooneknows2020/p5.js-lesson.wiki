@@ -67,7 +67,7 @@ function draw() {
 }
 ```
 
-## Vector Substraction
+## ベクトルの減算
 
 ```javascript
 function setup() {
@@ -94,7 +94,7 @@ function draw() {
 }
 ```
 
-## Vector Muliplication and Division
+## ベクトルの乗算と除算
 
 ```javascript
 function setup() {
@@ -123,9 +123,33 @@ function draw() {
 }
 ```
 
-## Vector Magnitude
+## ベクトルの大きさ
+
+ベクトルの成分が負であっても、ベクトルの大きさは常に正である。
 
 ```javascript
+function setup() {
+  createCanvas(640, 240);
+}
+
+function draw() {
+  background(200);
+  
+  let mouse = createVector(mouseX, mouseY);
+  let center = createVector(width / 2, height / 2);
+  mouse.sub(center);
+  
+  // 画面中央からマウスまでを線で描画する
+  push();
+  translate(width / 2, height / 2);
+  line(0, 0, mouse.x, mouse.y);
+  pop();
+  
+  // ベクトルの大きさを表すバーを描画する
+  const m = mouse.mag();
+  fill(0);
+  rect(10, 10, m, 10);
+}
 ```
 
 ## Normalizing Vectors
