@@ -87,7 +87,7 @@ function draw() {
   
   // ベクトル減算
   // マウスの値を更新する
-  mouse.sub(center);
+  mouse.sub(center);  // mouse - center
   
   stroke(0);
   translate(width / 2, height / 2);
@@ -492,3 +492,8 @@ function draw() {
 v.x:0, v.y:0 
 w.x:4, w.y:5 
 ```
+
+## メモ
+
+- |v|：数や複素数の大きさ
+- ||v||：ベクトルの大きさ
