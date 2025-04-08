@@ -438,3 +438,57 @@ class Mover{
   }
 }
 ```
+
+## 静的メソッドと非静的メソッド
+
+非静的メソッドの場合。
+
+```javascript
+function setup() {
+  createCanvas(400, 400);
+  
+  let v = createVector(0, 0);
+  let u = createVector(4, 5);
+  let w = v.add(u);
+  console.log(`${v.x}, ${v.y}`);
+  console.log(`${w.x}, ${w.y}`);
+}
+
+function draw() {
+  background(220);
+}
+```
+
+変数vが上書きされる。
+
+```
+v.x:4, v.y:5
+w.x:4, w.y:5
+```
+
+
+静的メソッドの場合。
+
+```javascript
+function setup() {
+  createCanvas(400, 400);
+  
+  let v = createVector(0, 0);
+  let u = createVector(4, 5);
+  // let w = v.add(u);
+  let w = p5.Vector.add(v, u);
+  console.log(`v.x:${v.x}, v.y:${v.y}`);
+  console.log(`w.x:${w.x}, w.y:${w.y}`);
+}
+
+function draw() {
+  background(220);
+}
+```
+
+変数vが上書きされない。
+
+```
+v.x:0, v.y:0 
+w.x:4, w.y:5 
+```
