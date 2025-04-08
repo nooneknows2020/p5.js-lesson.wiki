@@ -153,14 +153,113 @@ function draw() {
 }
 ```
 
-## Normalizing Vectors
+## ベクトルの正規化
 
 ```javascript
+function setup() {
+  createCanvas(640, 240);
+}
+
+function draw() {
+  background(200);
+  
+  let mouse = createVector(mouseX, mouseY);
+  let center = createVector(width/ 2, height / 2);
+  mouse.sub(center);
+  
+  translate(width / 2, height / 2);  
+  stroke(0);
+  strokeWeight(2);
+  line(0, 0, mouse.x, mouse.y);
+  
+  // ベクトルの正規化
+  mouse.normalize();
+  // ベクトルを50倍する
+  mouse.mult(50);
+  stroke(0);
+  strokeWeight(8);
+  line(0, 0, mouse.x, mouse.y);
+}
 ```
 
-## Motion with Vectors
+## ベクトルを使用したモーション
+
+Moverクラスを作成する。
+
+作成するファイル。
+
+- index.html
+- sketch.js
+- mover.js
+
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
+  <title>Motion with Vectors</title>
+</head>
+<body>
+  <script src="./mover.js"></script>
+  <script src="./sketch.js"></script>
+</body>
+</html>
+```
 
 ```javascript
+function setup(){
+  createCanvas(640, 240);
+  mover = new Mover();
+}
+
+function draw(){
+  background(200);
+
+  mover.update();
+  mover.checkEdges();
+  mover.show();
+}
+```
+
+```javascript
+class Mover{
+  // コンストラクタ
+  constructor(){
+    this.position = createVector(random(width), random(height));
+    this.velocity = createVector(random(-2, 2), random(-2, 2));
+  }
+
+  // 位置を更新する
+  update(){
+    // 位置は速度によって変化する
+    this.position.add(this.velocity);
+  }
+
+  // オブジェクトがキャンバスの端に来たときの処理
+  checkEdges(){
+    if(this.position.x > width){
+      this.position.x = 0
+    }else if(this.position.x < 0){
+      this.position.x = width;
+    }
+    if(this.position.y > height){
+      this.position.y = 0
+    }else if(this.position.y < 0){
+      this.position.y = height;
+    }
+  }
+
+  // オブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127);
+    circle(this.position.x, this.position.y, 40);
+  }
+}
 ```
 
 ## Acceleration
