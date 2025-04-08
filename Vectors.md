@@ -210,6 +210,8 @@ Moverクラスを作成する。
 ```
 
 ```javascript
+let mover;
+
 function setup(){
   createCanvas(640, 240);
   mover = new Mover();
@@ -262,24 +264,108 @@ class Mover{
 }
 ```
 
-## Acceleration
-
-```javascript
-```
+## 加速度
 
 ### 一定の加速度
 
 ```javascript
-```
+class Mover{
+  // コンストラクタ
+  constructor(){
+    // 初期位置
+    this.position = createVector(width / 2, height / 2);
+    // 初速度
+    this.velocity = createVector();
+    // 加速度
+    this.acceleration = createVector(-0.001, 0.01);
+    this.topSpeed = 10;
+  }
 
-### 速度と一定の加速度
+  // 位置を更新する
+  update(){
+    // 位置は速度によって変化する
+    // console.log(`${this.acceleration.x}, ${this.acceleration.y}`);
+    this.velocity.add(this.acceleration);
+    // ベクトルの大きさに上限を設ける
+    this.velocity.limit(this.topSpeed);
+    this.position.add(this.velocity);
+    // console.log(`${this.velocity.x}, ${this.velocity.y}, ${sqrt(this.velocity.x*this.velocity.x + this.velocity.y * this.velocity.y)}`);
+  }
 
-```javascript
+  // オブジェクトがキャンバスの端に来たときの処理
+  checkEdges(){
+    if(this.position.x > width){
+      this.position.x = 0
+    }else if(this.position.x < 0){
+      this.position.x = width;
+    }
+    if(this.position.y > height){
+      this.position.y = 0
+    }else if(this.position.y < 0){
+      this.position.y = height;
+    }
+  }
+
+  // オブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127);
+    circle(this.position.x, this.position.y, 40);
+  }
+}
 ```
 
 ### ランダムな加速度
 
+update()内で加速度の値をランダムに設定する。
+
+オブジェクトはアニメーションのフレーム毎に異なる加速度ベクトルを取得する。
+
 ```javascript
+class Mover{
+  // コンストラクタ
+  constructor(){
+    this.position = createVector(width / 2, height / 2);  // 初期位置
+    this.velocity = createVector();                       // 初速度
+    this.acceleration = createVector();                   // 加速度
+    this.topSpeed = 5;
+  }
+
+  // 位置を更新する
+  update(){
+    // random2D():ランダムな方向を指す単位ベクトルを返す
+    this.acceleration = p5.Vector.random2D();
+    this.acceleration.mult(random(2));
+
+    this.velocity.add(this.acceleration);
+    this.velocity.limit(this.topSpeed);
+    this.position.add(this.velocity);
+    // console.log(`${this.velocity.x}, ${this.velocity.y}, ${sqrt(this.velocity.x*this.velocity.x + this.velocity.y * this.velocity.y)}`);
+  }
+
+  // オブジェクトがキャンバスの端に来たときの処理
+  checkEdges(){
+    if(this.position.x > width){
+      this.position.x = 0
+    }else if(this.position.x < 0){
+      this.position.x = width;
+    }
+    if(this.position.y > height){
+      this.position.y = 0
+    }else if(this.position.y < 0){
+      this.position.y = height;
+    }
+  }
+
+  // オブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127);
+    circle(this.position.x, this.position.y, 40);
+  }
+}
 ```
 
 ## Static MethodsとNonstatic Methods
