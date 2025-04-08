@@ -368,17 +368,73 @@ class Mover{
 }
 ```
 
-## Static MethodsとNonstatic Methods
+### Interactive Motion：マウスに向かって加速する
+オブジェクトをマウスに向かわせる手順
+
+1. オブジェクトからマウス（ターゲット位置）を指すベクトルを計算する
+1. そのベクトルを正規化する
+1. ベクトルを適切な値にスケールする
+1. そのベクトルを加速度に割り当てる
+
+※checkEdges()メソッドは使わないので、削除する。
 
 ```javascript
+/* sketch.js */
+let mover;
+
+function setup(){
+  createCanvas(640, 240);
+  mover = new Mover();
+}
+
+function draw(){
+  background(200);
+
+  mover.update();
+  // mover.checkEdges();
+  mover.show();
+}
 ```
 
-## Interactive Motion
-
 ```javascript
-```
+/* mover.js */
+class Mover{
+  // コンストラクタ
+  constructor(){
+    this.position = createVector(width / 2, height / 2);  // 初期位置
+    this.velocity = createVector();                       // 初速度
+    this.acceleration = createVector();                   // 加速度
+    this.topSpeed = 5;
+  }
 
-## Accelerating Toward the Mouse
+  // 位置を更新する
+  update(){
+    // マウス座標を取得する
+    let mouse = createVector(mouseX, mouseY);
+    // ベクトルの方向を求める
+    let dir = p5.Vector.sub(mouse, this.position);
+    // 正規化する
+    dir.normalize();
+    // スケールする
+    dir.mult(0.2);
+    // 正規化とスケールを一緒に行うメソッド
+    // dir.setMag(0.2);
 
-```javascript
+    // 加速度を設定する
+    this.acceleration = dir;
+
+    this.velocity.add(this.acceleration);
+    this.velocity.limit(this.topSpeed);
+    this.position.add(this.velocity);
+    // console.log(`${this.velocity.x}, ${this.velocity.y}, ${sqrt(this.velocity.x*this.velocity.x + this.velocity.y * this.velocity.y)}`);
+  }
+
+  // オブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127);
+    circle(this.position.x, this.position.y, 40);
+  }
+}
 ```
