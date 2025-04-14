@@ -52,7 +52,7 @@ class Mover{
 }
 ```
 
-## 重力と風力
+### 重力と風力
 
 オフジェクトに重力と風力を作用させる例。
 
@@ -94,8 +94,8 @@ class Mover{
       this.velocity.x *= -1;
     }
     if(this.position.y > height){
-      this.velocity.y *= -1;
       this.position.y = height;
+      this.velocity.y *= -1;
     }
   }
 }
@@ -129,10 +129,184 @@ function draw() {
 }
 ```
 
-### 質量の影響を反映する
+### 質量の違う2つのオフジェクト
+
+質量をオブジェクトのサイズに紐づけてボールを描画する。
+
+```javascript
+/* mover.js */
+class Mover{
+  constructor(x, y, m){
+    this.mass = m;
+    this.position = createVector(x, y);
+    this.velocity = createVector(0, 0);
+    this.acceleration = createVector(0, 0);
+  }
+  
+  // 加速度に力を加える
+  applyForce(force){
+    let f = p5.Vector.div(force, this.mass);
+    this.acceleration.add(f);
+  }
+  
+  update(){
+    this.velocity.add(this.acceleration);
+    this.position.add(this.velocity);
+    this.acceleration.mult(0);
+  }
+  
+  display(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127, 127);
+    ellipse(this.position.x, this.position.y, this.mass*20, this.mass*20);
+  }
+  
+  checkEdges(){
+    if(this.position.x > width){
+      this.position.x = width;
+      this.velocity.x *= -1;
+    }else if(this.position.x < 0){
+      this.position.x = 0;
+      this.velocity.x *= -1;
+    }
+    if(this.position.y > height){
+      this.position.y = height;
+      this.velocity.y *= -1;
+    }
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+let moverA;
+let moverB;
+
+function setup() {
+  createCanvas(640, 240);
+  moverA = new Mover(200, 30, 10);
+  moverB = new Mover(440, 30, 2);  
+}
+
+function draw() {
+  background(220);
+  
+  // 重力
+  let gravity = createVector(0, 0.1);
+  moverA.applyForce(gravity);
+  moverB.applyForce(gravity);
+  
+  // マウスを押している間、風力がかかる
+  if(mouseIsPressed){
+     let wind = createVector(0.1, 0);
+    moverA.applyForce(wind);
+    moverB.applyForce(wind);
+  }
+  
+  moverA.update();
+  moverA.display();
+  moverA.checkEdges();
+  
+  moverB.update();
+  moverB.display();
+  moverB.checkEdges(); 
+}
+```
+
+### オブジェクトの質量に応じて重力をスケールする
+
+```javascript
+/* mover.js */
+class Mover{
+  constructor(x, y, m){
+    this.mass = m;
+    this.radius = m * 8;
+    this.position = createVector(x, y);
+    this.velocity = createVector(0, 0);
+    this.acceleration = createVector(0, 0);
+  }
+  
+  // 加速度に力を加える
+  applyForce(force){
+    let f = p5.Vector.div(force, this.mass);
+    this.acceleration.add(f);
+  }
+  
+  update(){
+    this.velocity.add(this.acceleration);
+    this.position.add(this.velocity);
+    this.acceleration.mult(0);
+  }
+  
+  display(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127, 127);
+    ellipse(this.position.x, this.position.y, this.radius * 2);
+  }
+  
+  checkEdges(){
+    if(this.position.x > width - this.radius){
+      this.position.x = width - this.radius;
+      this.velocity.x *= -1;
+    }else if(this.position.x < 0){
+      this.position.x = 0;
+      this.velocity.x *= -1;
+    }
+    if(this.position.y > height - this.radius){
+      this.position.y = height - this.radius;
+      this.velocity.y *= -1;
+    }
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+
+let moverA;
+let moverB;
+
+function setup() {
+  createCanvas(640, 240);
+  moverA = new Mover(200, 30, 10);
+  moverB = new Mover(440, 30, 2);
+}
+
+function draw() {
+  background(220);
+  
+  // 重力
+  let gravity = createVector(0, 0.1);
+
+  // オブジェクトの質量に応じて重力をスケールする
+  let gravityA = p5.Vector.mult(gravity, moverA.mass);
+  moverA.applyForce(gravityA);
+
+  // オブジェクトの質量に応じて重力をスケールする
+  let gravityB = p5.Vector.mult(gravity, moverB.mass);
+  moverB.applyForce(gravityB);
+  
+  // マウスを押している間、風力がかかる
+  if(mouseIsPressed){
+    let wind = createVector(0.1, 0);
+    moverA.applyForce(wind);
+    moverB.applyForce(wind);
+  }
+  
+  moverA.update();
+  moverA.display();
+  moverA.checkEdges();
+  
+  moverB.update();
+  moverB.display();
+  moverB.checkEdges(); 
+}
+```
 
 
-一旦、質量をオブジェクトのサイズに紐づけて考える。
+
 
 ## 摩擦力
 ## 抵抗力
