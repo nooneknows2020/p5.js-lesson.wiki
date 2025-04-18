@@ -305,10 +305,112 @@ function draw() {
 }
 ```
 
-
-
-
 ## 摩擦力
+
+### 動摩擦力
+
+$$ \text{動摩擦力} = \mu \cdot N \cdot \text{速度の単位ベクトル} $$
+
+- μ：摩擦係数（物体と表面間の摩擦の度合い）
+- N：垂直抗力（物体が表面に押し付けられる力）
+
+摩擦力をシミュレーションするコード例。
+
+```javascript
+/* mover.js */
+class Mover{
+  constructor(x, y, m){
+    this.mass = m;
+    this.radius = m * 8;
+    this.position = createVector(x, y);
+    this.velocity = createVector(0, 0);
+    this.acceleration = createVector(0, 0);
+  }
+  
+  applyForce(force){
+    let f = p5.Vector.div(force, this.mass);
+    this.acceleration.add(f);
+  }
+  
+  update(){
+    this.velocity.add(this.acceleration);
+    this.position.add(this.velocity);
+    this.acceleration.mult(0);
+  }
+  
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127, 127);
+    circle(this.position.x, this.position.y, this.radius * 2);
+  }
+  
+  // 底面に接しているか判定する
+  contactEdge(){
+    return (this.position.y > height - this.radius - 1);
+  }
+  
+  // 壁と衝突したときの処理
+  bounceEdges(){
+    // ボールの跳ね返りを減衰させる
+    let bounce = -0.9;
+    if(this.position.x > width - this.radius){
+      this.position.x = width - this.radius;
+      this.velocity.x *= bounce;
+    }else if(this.position.x < this.radius){
+      this.position.x = this.radius;
+      this.velocity.x *= bounce;
+    }
+    
+    if(this.position.y > height - this.radius){
+      this.position.y = height - this.radius;
+      this.velocity.y *= bounce;
+    }
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+let mover;
+
+function setup() {
+  createCanvas(640, 240);
+  mover = new Mover(width/2, 30, 5);
+}
+
+function draw() {
+  background(220);
+  
+  // 重力
+  let gravity = createVector(0, 1);
+  mover.applyForce(gravity);
+  
+  // マウスが押されている間、風力を加える
+  if(mouseIsPressed){
+    let wind = createVector(0.5, 0);
+    mover.applyForce(wind);
+  }
+  
+  // moverが底面に接していたら摩擦力を加える
+  if(mover.contactEdge()){
+    let c = 0.1;
+    // moverの速度ベクトルをコピーする
+    let friction = mover.velocity.copy();
+    // 動摩擦力は速度とは逆向き
+    friction.mult(-1);
+    friction.setMag(c);
+    mover.applyForce(friction);
+  }
+  
+  mover.bounceEdges();
+  mover.update();
+  mover.show();  
+}
+```
+
+変数cは、摩擦力の大きさを調整するための定数。
+
 ## 抵抗力
 ### 空気抵抗
 ### 流体抵抗
