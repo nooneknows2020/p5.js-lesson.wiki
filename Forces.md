@@ -412,8 +412,164 @@ function draw() {
 変数cは、摩擦力の大きさを調整するための定数。
 
 ## 抵抗力
-### 空気抵抗
+
+$$
+F_d = - \frac{1}{2} \rho v^2 A C_d ⋅ 速度の単位ベクトル
+$$
+
+- Fd：抵抗力
+- ρ：流体の密度
+- v^2：速度の2乗
+- A：物体の基準面積
+- Cd：抗力係数
+
 ### 流体抵抗
+
+ここでは、上記の式を単略したものを使ってシミュレーションする。
+
+$$
+F_d = - v^2 C_d ⋅ 速度の単位ベクトル
+$$
+
+流体抵抗をシミュレーションするコード例。
+
+1/2 ρ A Cdを変数cとしてひとまとめにして扱う。
+
+```javascript
+/* mover.js */
+class Mover{
+  constructor(x, y, mass){
+    this.mass = mass;
+    this.radius = mass * 8;
+    this.position = createVector(x, y);
+    this.velocity = createVector(0, 0);
+    this.acceleration = createVector(0, 0);
+  }
+  
+  // 力をmoverオブジェクトに適用する
+  applyForce(force){
+    let f = p5.Vector.div(force, this.mass);
+    this.acceleration.add(f);
+  }
+  
+  // 座標を更新する
+  update(){
+    this.velocity.add(this.acceleration);
+    this.position.add(this.velocity);
+    this.acceleration.mult(0);
+  }
+  
+  // moverオブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127, 127);
+    circle(this.position.x, this.position.y, this.radius * 2);
+  }
+  
+  // 底に接したら、moverオブジェクトを跳ね返す
+  checkEdges(){
+    // 底に着くと跳ね返る
+    if(this.position.y > height - this.radius){
+      this.velocity.y *= -0.9;
+      this.position.y = height - this.radius;
+    }
+  }
+}
+```
+
+```javascript
+/* liquid.js */
+class Liquid{  
+  constructor(x, y, w, h, c){
+    this.x = x;
+    this.y = y;
+    this.w = w;
+    this.h = h;
+    this.c = c;
+  }
+  
+  // moverオブジェクトが液体の中にあるか調べる
+  contains(mover){
+    let pos = mover.position;
+    return (
+      pos.x > this.x &&
+      pos.x < this.x + this.w &&
+      pos.y > this.y &&
+      pos.y < this.y + this.h
+    );
+  }
+  
+  // 抵抗力を計算する
+  calculateDrag(mover){
+    // 大きさ = 係数 * 速度の2乗
+    let speed = mover.velocity.mag();
+    let dragMagnitude = this.c * speed * speed;
+    // 方向は速度の逆向き
+    let dragForce = mover.velocity.copy();
+    dragForce.mult(-1);
+    dragForce.setMag(dragMagnitude);
+    return dragForce;    
+  }
+  
+  show(){
+    noStroke();
+    fill(220);
+    rect(this.x, this.y, this.w, this.h);
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+
+let movers = [];
+let liquid;
+
+function setup() {
+  createCanvas(640, 240);
+  // moverオブジェクトを生成する
+  reset();
+  // liquidオブジェクトを生成する
+  liquid = new Liquid(0, height/2, width, height/2, 0.1);
+}
+
+function draw() {
+  background(255);
+  liquid.show();
+  
+  // moverオブジェクトに対する処理
+  for(let i = 0; i < movers.length; i++){
+    // moverオブジェクトが液体の中にあったら、抵抗力を適用する
+    if(liquid.contains(movers[i])){
+      // 抵抗力を計算する
+      let dragForce = liquid.calculateDrag(movers[i]);
+      // moverオブジェクトに抵抗力を適用する
+      movers[i].applyForce(dragForce);
+    }    
+    
+    // 重力を適用する
+    let gravity = createVector(0, 0.1 * movers[i].mass);
+    movers[i].applyForce(gravity);
+    
+    // 更新、描画、底に接したか調べる
+    movers[i].update();
+    movers[i].show();
+    movers[i].checkEdges();
+  }  
+}
+
+function mousePressed(){
+  reset();
+}
+
+// moverオブジェクトを生成する
+function reset(){
+  for(let i = 0; i < 9; i++){
+    movers[i] = new Mover(40 + i * 70, 0, random(0.5, 3));
+  }
+}
+```
 
 ## 引力
 ## 複数のオブジェクトに対する力
