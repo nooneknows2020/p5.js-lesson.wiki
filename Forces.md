@@ -571,5 +571,167 @@ function reset(){
 }
 ```
 
-## 引力
+## 万有引力
+
+$$
+F = G ⋅ m1 ⋅ m2 / r^2
+$$
+
+- G：万有引力定数
+- m1：m1の質量
+- m2：m2の質量
+- r：m1とm2の距離
+
+### 引力
+
+引力のシミュレーションの例。
+
+1つのmoverオブジェクトと1つのattractorオブジェクトがある。moverオブジェクトは、attractorオブジェクトに向かって進むとする。
+
+```javascript
+/* mover.js */
+class Mover{
+  constructor(x, y, mass){
+    this.mass = mass;
+    this.radius = mass * 8;
+    this.position = createVector(x, y);
+    this.velocity = createVector(1, 0);
+    this.acceleration = createVector(0, 0);
+  }
+  
+  // 力をmoverオブジェクトに適用する
+  applyForce(force){
+    let f = p5.Vector.div(force, this.mass);
+    this.acceleration.add(f);
+  }
+  
+  // 座標を更新する
+  update(){
+    this.velocity.add(this.acceleration);
+    this.position.add(this.velocity);
+    this.acceleration.mult(0);
+  }
+  
+  // moverオブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127, 127);
+    circle(this.position.x, this.position.y, this.radius * 2);
+  }
+}
+```
+
+```javascript
+/* attractor.js */
+
+class Attractor{
+  constructor(){
+    this.position = createVector(width/2, height/2);
+    this.mass = 20;
+    this.dragOffset = createVector(0, 0);
+    this.dragging = false;
+    this.rollover = false;
+  }
+  
+  // 引力を計算する
+  attract(mover){
+    let force = p5.Vector.sub(this.position, mover.position);
+    let distance = force.mag();
+    // 距離の範囲を制限する
+    distance = constrain(distance, 5, 25);
+    // 力の大きさ
+    let strength = (G * this.mass * mover.mass) / (distance * distance);
+    force.setMag(strength);
+    return force;
+  }
+  
+  show(){
+    strokeWeight(4);
+    stroke(0);
+    if(this.dragging){
+      fill(50);
+    }else if(this.rollover){
+      fill(100);         
+    }else{
+      fill(175, 200);
+    }    
+    circle(this.position.x, this.position.y, this.mass * 2);
+  }
+  
+  handlePress(mx, my){
+    let d = dist(mx, my, this.position.x, this.position.y);
+    if(d < this.mass){
+      this.dragging = true;
+      this.dragOffset.x = this.position.x - mx;
+      this.dragOffset.y = this.position.y - my;
+    }
+  }
+  
+  handleHover(mx, my){
+    let d = dist(mx, my, this.position.x, this.position.y);
+    if(d < this.mass){
+      this.rollover = true;
+    }else{
+      this.rollover = false;
+    }
+  }
+  
+  stopDragging(){
+    this.dragging = false;
+  }
+  
+  handleDrag(mx, my){
+    if(this.dragging){
+      this.position.x = mx + this.dragOffset.x;
+      this.position.y = my + this.dragOffset.y;
+    }
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+
+let mover;
+let attractor;
+// 万有引力定数
+let G = 1;
+
+function setup() {
+  createCanvas(640, 240);
+  mover = new Mover(300, 50, 2);
+  attractor = new Attractor();
+}
+
+function draw() {
+  background(220);
+  
+  // 引力
+  let force = attractor.attract(mover);
+  mover.applyForce(force);  
+  mover.update();
+  
+  attractor.show();
+  mover.show();
+}
+
+function mouseMoved(){
+  attractor.handleHover(mouseX, mouseY);
+}
+
+function mousePressed(){
+  attractor.handlePress(mouseX, mouseY);
+}
+
+function mouseDragged(){
+  attractor.handleHover(mouseX, mouseY);
+  attractor.handleDrag(mouseX, mouseY);
+}
+
+function mouseReleased(){
+  attractor.stopDragging();
+}
+```
+
 ## 複数のオブジェクトに対する力
