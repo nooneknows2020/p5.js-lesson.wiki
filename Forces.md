@@ -636,6 +636,7 @@ class Attractor{
   
   // 引力を計算する
   attract(mover){
+    // 力の向き
     let force = p5.Vector.sub(this.position, mover.position);
     let distance = force.mag();
     // 距離の範囲を制限する
