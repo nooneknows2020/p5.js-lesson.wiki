@@ -784,3 +784,92 @@ function mouseReleased(){
   attractor.stopDragging();
 }
 ```
+
+### 相互引力
+
+#### 2つのオブジェクトが互いに引き合う場合
+
+moverクラスの代わりにbodyクラスを作る。このクラスにattract()を追加する。
+
+片方のbodyオブジェクトが進む方向を左に、もう片方を右にすると2つのbodyオブジェクトは円軌道を描く。
+
+```javascript
+/* body.js */
+class Body{
+  constructor(x, y){
+    this.mass = 8;
+    this.radius = sqrt(this.mass) * 2;
+    this.position = createVector(x, y);
+    this.velocity = createVector(0, 0);
+    this.acceleration = createVector(0, 0);
+  }
+  
+  // 引力を計算する
+  attract(body){
+    let force = p5.Vector.sub(this.position, body.position);
+    let d = constrain(force.mag(), 5, 25);
+    // 万有引力定数
+    let G = 1;
+    let strength = (G * (this.mass * body.mass)) / (d * d);
+    force.setMag(strength);
+    body.applyForce(force);
+  }
+  
+  // 力をmoverオブジェクトに適用する
+  applyForce(force){
+    let f = p5.Vector.div(force, this.mass);
+    this.acceleration.add(f);
+  }
+  
+  // 座標を更新する
+  update(){
+    this.velocity.add(this.acceleration);
+    this.position.add(this.velocity);
+    this.acceleration.mult(0);
+  }
+  
+  // moverオブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127, 127);
+    circle(this.position.x, this.position.y, this.radius * 4);
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+let bodyA;
+let bodyB;
+// 万有引力定数
+let G = 1;
+
+function setup() {
+  createCanvas(640, 240);
+  bodyA = new Body(320, 40);
+  bodyB = new Body(320, 200);
+  
+  bodyA.velocity = createVector(1, 0);
+  bodyB.velocity = createVector(-1, 0);
+}
+
+function draw() {
+  background(220);
+  
+  bodyA.attract(bodyB);
+  bodyB.attract(bodyA);
+  
+  bodyA.update();
+  bodyA.show();
+  bodyB.update();
+  bodyB.show();
+}
+```
+
+#### 複数のオブジェクトが引き合う場合
+
+```javascript
+/* sketch.js */
+
+```
