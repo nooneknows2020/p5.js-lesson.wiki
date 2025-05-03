@@ -842,8 +842,6 @@ class Body{
 /* sketch.js */
 let bodyA;
 let bodyB;
-// 万有引力定数
-let G = 1;
 
 function setup() {
   createCanvas(640, 240);
@@ -869,7 +867,77 @@ function draw() {
 
 #### 複数のオブジェクトが引き合う場合
 
+自分以外のオブジェクトから受ける引力を計算する。
+
+```javascript
+/* body.js */
+class Body{
+  constructor(x, y, m){
+    this.mass = m;
+    this.position = createVector(x, y);
+    this.velocity = createVector(0, 0);
+    this.acceleration = createVector(0, 0);
+  }
+  
+  // 引力を計算する
+  attract(other){
+    let force = p5.Vector.sub(this.position, other.position);
+    let d = constrain(force.mag(), 5, 25);
+    // 万有引力定数
+    let G = 1;
+    let strength = (G * (this.mass * other.mass)) / (d * d);
+    force.setMag(strength);
+    return force;
+  }
+  
+  // 力をmoverオブジェクトに適用する
+  applyForce(force){
+    let f = p5.Vector.div(force, this.mass);
+    this.acceleration.add(f);
+  }
+  
+  // 座標を更新する
+  update(){
+    this.velocity.add(this.acceleration);
+    this.position.add(this.velocity);
+    this.acceleration.mult(0);
+  }
+  
+  // moverオブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127, 127);
+    circle(this.position.x, this.position.y, this.mass * 16);
+  }
+}
+```
+
 ```javascript
 /* sketch.js */
+let bodies = [];
 
+function setup() {
+  createCanvas(640, 240);
+  for(let i = 0; i < 10; i++){
+    bodies[i] = new Body(random(width), random(height), random(0.1, 2));
+  }
+}
+
+function draw() {
+  background(220);
+  
+  for(let i = 0; i < bodies.length; i++){
+    for(let j = 0; j < bodies.length; j++){
+      if(i !== j){
+        // 引力を計算する
+        let force = bodies[j].attract(bodies[i]);
+        bodies[i].applyForce(force);
+      }
+    }
+    bodies[i].update();
+    bodies[i].show();
+  }
+  
+}
 ```
