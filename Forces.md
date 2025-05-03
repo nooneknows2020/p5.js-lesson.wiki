@@ -624,7 +624,6 @@ class Mover{
 
 ```javascript
 /* attractor.js */
-
 class Attractor{
   constructor(){
     this.position = createVector(width/2, height/2);
@@ -693,7 +692,6 @@ class Attractor{
 
 ```javascript
 /* sketch.js */
-
 let mover;
 let attractor;
 // 万有引力定数
@@ -735,4 +733,54 @@ function mouseReleased(){
 }
 ```
 
-## 複数のオブジェクトに対する力
+### 複数のオブジェクトに対する引力
+
+1つのattractorオブジェクトと複数のmoverオブジェクトの引力をシミュレーションする例。
+
+mover.jsとattractor.jsのコードは、変更なし。
+
+```javascript
+/* sketch.js */
+let movers = [];
+let attractor;
+// 万有引力定数
+let G = 1;
+
+function setup() {
+  createCanvas(640, 240);
+  for(let i = 0; i < 10; i++){
+    movers[i] = new Mover(random(width), random(height), random(0.5, 3));
+  }
+  attractor = new Attractor();
+}
+
+function draw() {
+  background(220);
+  
+  for(let i = 0; i < movers.length; i++){
+    // 引力
+    let force = attractor.attract(movers[i]);
+    movers[i].applyForce(force);  
+    movers[i].update();
+    movers[i].show();
+  }  
+  attractor.show();
+}
+
+function mouseMoved(){
+  attractor.handleHover(mouseX, mouseY);
+}
+
+function mousePressed(){
+  attractor.handlePress(mouseX, mouseY);
+}
+
+function mouseDragged(){
+  attractor.handleHover(mouseX, mouseY);
+  attractor.handleDrag(mouseX, mouseY);
+}
+
+function mouseReleased(){
+  attractor.stopDragging();
+}
+```
