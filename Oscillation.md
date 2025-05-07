@@ -350,3 +350,37 @@ function draw(){
 }
 ```
 
+### 極座標とデカルト座標の変換：fromAngle()
+
+- fromAngle()：極座標とデカルト座標の変換を行う関数
+
+```javascript
+let r;
+let theta;
+
+function setup(){
+  createCanvas(640, 240);
+  // 変数の初期化
+  r = height * 0.45;
+  theta = 0;
+}
+
+function draw(){
+  background(220);
+  
+  translate(width / 2, height / 2);
+  
+  // 極座標→デカルト座標
+  let position = p5.Vector.fromAngle(theta);
+  position.mult(r);
+  
+  // 円の描画
+  fill(127);
+  stroke(0);
+  line(0, 0, position.x, position.y);
+  circle(position.x, position.y, 48);
+  
+  // thetaの値を更新する
+  theta += 0.02;
+}
+```
