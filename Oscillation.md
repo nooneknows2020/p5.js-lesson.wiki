@@ -384,3 +384,32 @@ function draw(){
   theta += 0.02;
 }
 ```
+
+### 螺旋
+
+```javascript
+let r = 0;
+let theta = 0;
+
+function setup(){
+  createCanvas(640, 240);
+  background(220);
+}
+
+function draw(){
+  // 極座標→デカルト座標
+  let x = r * cos(theta);
+  let y = r * sin(theta);
+  
+  // 円の描画
+  translate(width / 2, height / 2);
+  fill(0);
+  noStroke();
+  circle(x, y, 16);
+  
+  // thetaの値を更新する
+  theta += 0.01;
+  // 半径の値を更新する
+  r += 0.05;
+}
+```
