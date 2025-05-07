@@ -263,7 +263,7 @@ class Mover{
   // moverオブジェクトを描画する
   show(){
     // 移動方向の角度
-    // let angle = atan2(this.velocity.y / this.velocity.x);
+    // let angle = atan2(this.velocity.y, this.velocity.x);
     let angle = this.velocity.heading();
     
     stroke(0);
