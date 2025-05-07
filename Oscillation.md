@@ -352,7 +352,7 @@ function draw(){
 
 ### 極座標とデカルト座標の変換：fromAngle()
 
-- fromAngle()：極座標とデカルト座標の変換を行う関数
+- fromAngle()：極座標からデカルト座標への変換を行う関数
 
 ```javascript
 let r;
