@@ -178,7 +178,9 @@ function draw() {
 
 moverオブジェクトがマウスに向かって加速する場合を考える。
 
-### 移動方向の指示：ベクトルの差、正規化、スカラ倍から求める場合
+### 移動方向の指示：円の場合
+
+円の方向を気にしない場合。
 
 ```javascript
 /* mover.js */
@@ -230,8 +232,81 @@ function draw() {
 }
 ```
 
-### 移動方向の指示：atan(), atan2()を使う場合
+### 移動方向の指示：四角形の場合
+
+atan2()または、heading()を使う。atan()は、ベクトルの向きを考慮していない。
 
 ```javascript
+/* mover.js */
+class Mover{
+  constructor(){
+    this.position = createVector(width / 2, height / 2);
+    this.velocity = createVector(0, 0);
+    this.acceleration = createVector(0, 0);
+    this.topspeed = 4;
+  }
+  
+  // 座標を更新する
+  update(){
+    let mouse = createVector(mouseX, mouseY);
+    let dir = p5.Vector.sub(mouse, this.position);
+    dir.normalize();  // 正規化
+    dir.mult(0.5);  // スカラ倍
+    // dir.setMag(0.2);  // 正規化 + スカラ倍
+    this.acceleration = dir;
+    
+    this.velocity.add(this.acceleration);
+    this.velocity.limit(this.topspeed);
+    this.position.add(this.velocity);
+  }
+  
+  // moverオブジェクトを描画する
+  show(){
+    // 移動方向の角度
+    // let angle = atan2(this.velocity.y / this.velocity.x);
+    let angle = this.velocity.heading();
+    
+    stroke(0);
+    strokeWeight(2);
+    fill(127);
+    push();
+    rectMode(CENTER);
+    translate(this.position.x, this.position.y);
+    rotate(angle);
+    rect(0, 0, 30, 10);
+    pop();
+  }
+  
+  // moverオブジェクトが端からはみ出たときの処理
+  checkEdges(){
+    if(this.position.x > width){
+      this.position.x = 0;
+    }else if(this.position.x < 0){
+      this.position.x = width;
+    }
+    if(this.position.y > height){
+      this.position.y = 0;
+    }else if(this.position.y < 0){
+      this.position.y = height;
+    }
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+let mover;
+
+function setup() {
+  createCanvas(640, 240);
+  mover = new Mover();
+}
+
+function draw() {
+  background(220);
+  mover.update();
+  mover.checkEdges();
+  mover.show();
+}
 ```
 
