@@ -234,7 +234,7 @@ function draw() {
 
 ### 移動方向の指示：四角形の場合
 
-atan2()または、heading()を使う。atan()は、ベクトルの向きを考慮していない。
+atan2()または、heading()を使う。atan()は、ベクトルの向き（+/-）を考慮していない。
 
 ```javascript
 /* mover.js */
@@ -307,6 +307,46 @@ function draw() {
   mover.update();
   mover.checkEdges();
   mover.show();
+}
+```
+
+### 極座標とデカルト座標
+
+回転や円の軌道を描く場合、極座標で考える方が便利。半径とラジアンを使う。
+
+#### 極座標とデカルト座標の変換
+
+- cosθ = x / r ⇒ x = r * cosθ
+- sinθ = y / r ⇒ y = r * sinθ
+
+```javascript
+let r;
+let theta;
+
+function setup(){
+  createCanvas(640, 240);
+  // 変数の初期化
+  r = height * 0.45;
+  theta = 0;
+}
+
+function draw(){
+  background(220);
+  
+  translate(width / 2, height / 2);
+  
+  // 極座標→デカルト座標
+  let x = r * cos(theta);
+  let y = r * sin(theta);
+  
+  // 円の描画
+  fill(127);
+  stroke(0);
+  line(0, 0, x, y);
+  circle(x, y, 48);
+  
+  // thetaの値を更新する
+  theta += 0.02;
 }
 ```
 
