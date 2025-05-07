@@ -67,6 +67,8 @@ function draw() {
 
 ## Moverクラスに回転運動を組み込む
 
+moverクラスに角度、角速度、角加速度を追加する。
+
 ```javascript
 /* mover.js */
 class Mover{
@@ -173,3 +175,63 @@ function draw() {
 ```
 
 ## 三角法
+
+moverオブジェクトがマウスに向かって加速する場合を考える。
+
+### 移動方向の指示：ベクトルの差、正規化、スカラ倍から求める場合
+
+```javascript
+/* mover.js */
+class Mover{
+  constructor(){
+    this.position = createVector(width / 2, height / 2);
+    this.velocity = createVector();
+    this.acceleration = createVector();
+    this.topspeed = 5;
+  }
+  
+  // 座標を更新する
+  update(){
+    let mouse = createVector(mouseX, mouseY);  // マウス座標
+    let dir = p5.Vector.sub(mouse, this.position);
+    dir.normalize();  // 正規化
+    dir.mult(0.2);  // スカラ倍
+    // dir.setMag(0.2);  // 正規化 + スカラ倍
+    this.acceleration = dir;
+    
+    this.velocity.add(this.acceleration);
+    this.velocity.limit(this.topspeed);
+    this.position.add(this.velocity);
+  }
+  
+  // moverオブジェクトを描画する
+  show(){
+    stroke(0);
+    strokeWeight(2);
+    fill(127);
+    circle(this.position.x, this.position.y, 48);
+  }
+}
+```
+
+```javascript
+/* sketch.js */
+let mover;
+
+function setup() {
+  createCanvas(640, 240);
+  mover = new Mover();
+}
+
+function draw() {
+  background(220);
+  mover.update();
+  mover.show();
+}
+```
+
+### 移動方向の指示：atan(), atan2()を使う場合
+
+```javascript
+```
+
