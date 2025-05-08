@@ -413,3 +413,66 @@ function draw(){
   r += 0.05;
 }
 ```
+
+## 振動の特性
+
+- Amplitude：振幅
+- Period：周期
+- 回転数
+
+sinθの値をx軸に投影する例。
+
+```javascript
+function setup(){
+  createCanvas(640, 240);
+}
+
+function draw(){
+  background(220);
+  
+  let amplitude = 200;  // 振幅
+  let period = 120;     // 周期
+  
+  // x座標を計算する
+  let x = amplitude * sin((TWO_PI * frameCount) / period);
+  
+  // 図形の描画
+  translate(width / 2, height / 2);
+  stroke(0);
+  strokeWeight(2);
+  fill(127);
+  line(0, 0, x, 0);
+  circle(x, 0, 48);
+}
+```
+
+### 角速度による振動
+
+フレーム数ではなく角速度を用いて、sinθの値をx軸に投影する。
+
+```javascript
+let angle = 0;
+let angleVelocity = 0.05;
+
+function setup(){
+  createCanvas(640, 240);
+}
+
+function draw(){
+  background(220);
+  
+  let amplitude = 200;  // 振幅
+  // x座標を計算する
+  let x = amplitude * sin(angle);
+  // 角速の値の更新
+  angle += angleVelocity;
+  
+  // 図形の描画
+  translate(width / 2, height / 2);
+  stroke(0);
+  strokeWeight(2);
+  fill(127);
+  line(0, 0, x, 0);
+  circle(x, 0, 48);
+}
+```
