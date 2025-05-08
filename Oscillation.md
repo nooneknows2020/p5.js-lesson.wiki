@@ -476,3 +476,11 @@ function draw(){
   circle(x, 0, 48);
 }
 ```
+
+### 振動する複数のオブジェクト
+
+```javascript
+```
+
+```javascript
+```
