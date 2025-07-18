@@ -586,9 +586,9 @@ function draw(){
 /* spring.js */
 class Spring{
   constructor(x, y, length){
-    this.anchor = createVector(x, y);
-    this.restLength = length;
-    this.k = 0.2;
+    this.anchor = createVector(x, y);  // アンカー座標
+    this.restLength = length;          // レスト長
+    this.k = 0.2;                      // ばね定数
   }
   
   connect(bob){
